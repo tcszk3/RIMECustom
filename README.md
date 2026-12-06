@@ -7,9 +7,15 @@
 ## 结构等
 
 ```
-RIMECustom
-  default.custom.yaml
-  luna_pinyin.custom.yaml
+RIMECustom/
+  default.custom.yaml           自定义设定
+  luna_pinyin.custom.yaml       朙月拼音的总设定
+  luna_pinyin_simp.custom.yaml  简体版朙月拼音的设定
+  fuzzy.yaml                    模糊音设定
+  weasel.custom.yaml            主题等设定
+  zh.ico                        Windows11 风格的 IME 输入状态指示器，下同
+  en.ico
+  mobile/                       适用于手机 RIME 插件的设定 
 ```
 
 ---
