@@ -1,0 +1,47 @@
+# luna_pinyin_simp.custom.yaml
+patch:
+  # 以词定字 import
+  "engine/processors/@before 0": lua_processor@*select_character
+
+  # 主词典保持原版 luna_pinyin
+  "translator/dictionary"       : luna_pinyin
+  "translator/enable_completion": true
+  "translator/enable_correction": false
+  "translator/strict_spelling"  : false
+
+  # 新增独立副翻译器挂载个人词典，不干扰主词典索引
+  "engine/translators/@next": script_translator@tcszk3_dict_test
+  tcszk3_dict_test:
+    dictionary        : tcszk3_test
+    enable_completion : true
+    enable_sentence   : false
+    enable_user_dict  : false
+    initial_quality   : 0.9
+  # 声明为方案依赖，
+  # 部署时才会编译 tcszk3_test.table.bin / .prism.bin
+  "schema/dependencies/+":
+    - tcszk3_test
+
+  # 3. 模糊音、简拼与纠错规则
+  "speller/algebra":
+    - erase/^xx$/
+    - derive/^([zcs])h/$1/
+    - derive/^([zcs])([^h])/$1h$2/
+    - derive/([aei])n$/$1ng/
+    - derive/([aei])ng$/$1n/
+    - abbrev/^([a-z]).+$/$1/
+    - abbrev/^([zcs]h).+$/$1/
+    - derive/^([nl])ve$/$1ue/
+    - derive/^([jqxy])u/$1v/
+    - derive/un$/uen/
+    - derive/ui$/uei/
+    - derive/iu$/iou/
+    - derive/([aeiou])ng$/$1gn/
+    - derive/([dtngkhrzcs])o(u|ng)$/$1o/
+    - derive/ong$/on/
+    - derive/ao$/oa/
+    - derive/([iu])a(o|ng?)$/a$1$2/
+
+  # 使用微软风格特色 IME 指示器来替代原有的指示器
+  schema/icon      : zh.ico
+  schema/ascii_icon: en.ico

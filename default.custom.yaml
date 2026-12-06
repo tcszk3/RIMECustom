@@ -1,0 +1,38 @@
+customization:
+  distribution_code_name: Weasel
+  distribution_version: 0.17.4
+  generator: "Rime::SwitcherSettings"
+  modified_time: "Fri Nov 27 00:16:35 2026"
+  rime_version: 1.13.1
+patch:
+  # 只用 CapsLock 切换中英文：CapsLock 不再作为大写锁定使用（大写请用 Shift）
+  # Shift / Ctrl 单独按下均不切换中英文
+  ascii_composer:
+    good_old_caps_lock: true
+    switch_key:
+      Caps_Lock : clear
+      Shift_L   : noop
+      Shift_R   : noop
+      Control_L : noop
+      Control_R : noop
+  schema_list:
+    - {schema: luna_pinyin_simp}
+  # 候选翻页：, 上一页 / . 下一页（无上一页或无候选时仍按标点输出）
+  key_binder/bindings/+:
+    - { when: paging,   accept: comma,  send: Page_Up }
+    - { when: has_menu, accept: period, send: Page_Down }
+    - { when: always,   accept: Control+space, send: .next}
+
+  # 以词定字（lua/select_character.lua）：- 取当前候选的首字，= 取尾字
+  key_binder/select_first_character: "minus"
+  key_binder/select_last_character : "equal"
+
+  # 输入方案选单：Ctrl+Space 呼出
+  switcher/hotkeys:
+    - Control+grave
+
+  menu:
+    # 配合 preview_all 建议设为 5，避免输入框行内文字过长
+    page_size: 5
+    # 可选：自定义序号字符（如果不写，默认就是 1, 2, 3, 4, 5）
+    alternative_select_labels: [ "１", "２", "３", "４", "５", "６", "７", "８", "９"]
