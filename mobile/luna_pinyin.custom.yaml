@@ -1,0 +1,37 @@
+# 朙月拼音公共定制：模糊音 + 以词定字 + 自定义短语优先
+# 本文件同样复制给 luna_pinyin_simp / luna_pinyin_tw / luna_pinyin_fluency
+patch:
+  # 以词定字
+  # 需要 lua/select_character.lua，并且 Rime 构建带 librime-lua
+  "engine/processors/@before 0": lua_processor@*select_character
+
+  # 模糊音 / 简拼规则
+  # 这里规则使用的是 
+  # zh / ch / sh <=> z / c / s
+  # an / en / in / on <=> ang / eng / ing / ong
+  "speller/algebra":
+    - erase/^xx$/
+    - derive/^([zcs])h/$1/
+    - derive/^([zcs])([^h])/$1h$2/
+    - derive/([aei])n$/$1ng/
+    - derive/([aei])ng$/$1n/
+    - abbrev/^([a-z]).+$/$1/
+    - abbrev/^([zcs]h).+$/$1/
+    - derive/^([nl])ve$/$1ue/
+    - derive/^([jqxy])u/$1v/
+    - derive/un$/uen/
+    - derive/ui$/uei/
+    - derive/iu$/iou/
+    - derive/([aeiou])ng$/$1gn/
+    - derive/([dtngkhrzcs])o(u|ng)$/$1o/
+    - derive/ong$/on/
+    - derive/ao$/oa/
+    - derive/([iu])a(o|ng?)$/a$1$2/
+
+  # 候选补全与纠错
+  "translator/enable_completion": true
+  "translator/enable_correction": false
+  "translator/strict_spelling": false
+
+  # 自定义短语优先于主词库
+  "custom_phrase/initial_quality": 99

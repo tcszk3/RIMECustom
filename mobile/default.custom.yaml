@@ -1,0 +1,26 @@
+# Fcitx5-Android Rime 插件：全局设置
+# 放在 Rime 用户数据目录根部，部署后生效
+
+patch:
+  # 方案选单顺序（默认使用简化字朙月拼音）
+  schema_list:
+    - {schema: luna_pinyin_simp}
+    - {schema: luna_pinyin}
+    - {schema: luna_pinyin_tw}
+    - {schema: luna_pinyin_fluency}
+    # 反查/辅助方案，一般不需要放进选单
+    # - {schema: luna_quanpin}
+    # - {schema: stroke}
+
+  # 手机候选栏一般 5~7 个比较合适，可按屏幕调整
+  menu/page_size: 7
+
+  # 以词定字：- 取当前候选的首字，= 取尾字
+  key_binder/select_first_character: "minus"
+  key_binder/select_last_character: "equal"
+
+  # 可选：逗号/句号翻页（插件的默认 key_bindings 已启用；
+  # 如果之后关掉了默认翻页，可取消下面两行注释）
+  # key_binder/bindings/+:
+  #   - { when: paging, accept: comma, send: Page_Up }
+  #   - { when: has_menu, accept: period, send: Page_Down }

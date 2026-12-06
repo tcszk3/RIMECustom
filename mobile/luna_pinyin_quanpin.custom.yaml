@@ -1,0 +1,3 @@
+# 全拼反查方案：只补「以词定字」，不改动它原本的全拼拼写规则
+patch:
+  "engine/processors/@before 0": lua_processor@*select_character

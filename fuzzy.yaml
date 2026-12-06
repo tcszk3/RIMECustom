@@ -1,0 +1,20 @@
+# 自定义模糊音分组
+# 由 luna_pinyin_simp.custom.yaml 的 speller/algebra __patch 引用
+# 写法与共享目录的 pinyin.yaml 一致：用 __append 追加一组 derive 规则
+
+# an ↔ ang：只匹配声母后的 an/ang（含 zhan/zhang）和独立的 an/ang
+# ian/iang（bian、jiang、yan、yang）
+an_ang_bufen:
+  __append:
+    - derive/(^|[bpmfdtnlgkhzcsr])uan$/$1uang/   # uan  -> uang
+    - derive/(^|[bpmfdtnlgkhzcsr])uang$/$1uan/   # uang -> uan
+    - derive/(^|[bpmfdtnlgkhzcsr])an$/$1ang/     # an  -> ang
+    - derive/(^|[bpmfdtnlgkhzcsr])ang$/$1an/     # ang -> an
+
+
+
+# on -> ong：输入以 on 结尾的编码，也能命中 ong 韵母
+# 如 don -> 东(dong)、zhon -> 中(zhong)、yon -> 用(yong)
+on_ong_bufen:
+  __append:
+    - derive/ong$/on/                            # 给 ong 增加 on 拼式
