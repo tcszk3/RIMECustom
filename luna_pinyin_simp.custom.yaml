@@ -1,7 +1,27 @@
 # luna_pinyin_simp.custom.yaml
 patch:
   # 以词定字 import
-  "engine/processors/@before 0": lua_processor@*select_character
+  # "engine/processors/@before 0": lua_processor@*select_character
+
+  # for new
+  "engine/processors":
+    - lua_processor@*select_character    # 以词定字
+    - ascii_composer
+    - lua_processor@*v_english           # 新的 v 模式输入单词
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+
+  # v 模式下把整个组合串包成一个分段（放在 abc_segmentor 之前），
+  # 避免大写字母切段、出中文候选
+  "engine/segmentors/@before 2": lua_segmentor@*v_segmentor
+
+  # 每个候选的注释右侧追加一个搜索图标（Segoe Fluent Icons）
+  "engine/filters/@next": lua_filter@*search_icon
 
   # 主词典保持原版 luna_pinyin
   "translator/dictionary"       : luna_pinyin
@@ -43,5 +63,5 @@ patch:
     - derive/([iu])a(o|ng?)$/a$1$2/
 
   # 使用微软风格特色 IME 指示器来替代原有的指示器
-  schema/icon      : zh.ico
-  schema/ascii_icon: en.ico
+  schema/icon      : statuIcons/zh.ico
+  schema/ascii_icon: statuIcons/en.ico

@@ -32,5 +32,5 @@ patch:
     - Control+grave
 
   menu:
-    # 配合 preview_all 建议设为 5，避免输入框行内文字过长
+    # 日语 IME 默认状态为 5 个候选词
     page_size: 5

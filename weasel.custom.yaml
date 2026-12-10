@@ -9,19 +9,24 @@ patch:
     #补充设计
     inline_preedit    : false
     preedit_type      : composition
+
     # composition, preview_all, preview
+    # ~~~~~~~~~~~  ~~~~~~~~~~~  ~~~~~~~
     # 原始输入     全显示       预览显示
+  
     # 如果使用 no_gui 的方式的话需要改为 preview_all
     
     hover_type        : semi_hilite
     # 鼠标移到候选项上面的动作
-    enhanced_position : true
+    
+  enhanced_position : true
 
     color_scheme: win11_jp_light
     # colorScheme list
-    # · win11_jp_dark
-    # · win11_jp_light
-    # · no_gui
+    # 1. win11_jp_dark   ※ 目前版本 dark 的配色未补齐，介意请勿使用
+    # 2. win11_jp_light
+    # 3. no_gui
+   
     # 其中 no_gui 的样式为嵌入输入缓冲区的输入法提示
     # e.g. nin hao  [ * １您好   ２宁浩   ３您   ４宁   ５凝  ]
     
@@ -29,6 +34,13 @@ patch:
     # 在非 no_gui 主题下，font_point, label_font_point, comment_font_point 设置为 11 
     #（使用 100% 缩放 / 96 DPI）
     # 备选字体为 Yu Gothic，效果还可以
+    
+    # 2026年12月11日补
+    # 1. 在切换到 Yu Gothic UI 的时候，96 DPI 下是对等的显示效果
+    #    使用 Microsoft YaHei UI 11.3.0 Version 会导致字高为 14 px
+    #    不建议使用旧版 Microsoft YaHei / YaHei UI
+    # 2. Segoe Fluent Icons 用于显示搜索图标 
+
     font_face         : "Yu Gothic UI , Microsoft YaHei UI"
     font_point        : 11
     label_font_face   : "Segoe UI"
@@ -39,6 +51,7 @@ patch:
     horizontal    : false
     label_format  : " %s"         
     mark_text     : ""            # 留空即可仅显示左侧蓝色竖条指示器
+                                  # 不建议开启
 
     layout:
       min_width         : 154     # 垂直候选框最小宽度
@@ -57,7 +70,6 @@ patch:
       shadow_offset_x   : 0
       shadow_offset_y   : 9
 
-  # Weasel 的颜色格式为
   preset_color_schemes:
     win11_jp_light:
       name                          : "Win11 日文浅色"
@@ -78,6 +90,7 @@ patch:
       hilited_mark_color            : 0x006C5FA8          # 左侧指示条  
 
     # Windows 11 深色主题
+    # 未同步更新，请勿使用
     win11_jp_dark:
       name                          : "Win11 日文深色"
       back_color                    : 0x2C2C2C          # 窗口背景    (#2C2C2C)
