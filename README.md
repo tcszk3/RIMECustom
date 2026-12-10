@@ -38,3 +38,11 @@ da jia hao => 大家好
 ```
 
 4. 跨平台使用，兼容 Fcitx5-Android.fx 版本的 RIME 插件。
+
+---
+
+## 注意
+
+Linux 平台下不应该将 `weasel.custom.yaml` 进行复制，需另外自行配置相关内容
+
+实测 ibus-rime 环境下可以使用除了主题自定义之外的其他的全部内容

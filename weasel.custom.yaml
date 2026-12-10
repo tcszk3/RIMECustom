@@ -8,30 +8,35 @@ patch:
   style:
     #补充设计
     inline_preedit    : true
-    preedit_type      : preview_all
+    preedit_type      : composition
+    # composition, preview_all, preview
+    # 原始输入     全显示       预览显示
+    # 如果使用 no_gui 的方式的话需要改为 preview_all
+    
     hover_type        : semi_hilite
+    # 鼠标移到候选项上面的动作
     enhanced_position : true
 
-    color_scheme: no_gui
+    color_scheme: win11_jp_light
     # colorScheme list
     # · win11_jp_dark
     # · win11_jp_light
     # · no_gui
     # 其中 no_gui 的样式为嵌入输入缓冲区的输入法提示
     # e.g. nin hao  [ * １您好   ２宁浩   ３您   ４宁   ５凝  ]
-
+    
     # 字体设置
     # 在非 no_gui 主题下，font_point, label_font_point, comment_font_point 设置为 11 
     #（使用 100% 缩放 / 96 DPI）
     font_face         : "Microsoft YaHei UI"
-    font_point        : 1
+    font_point        : 11
     label_font_face   : "Microsoft YaHei UI"
-    label_font_point  : 1
+    label_font_point  : 11
     comment_font_face : "Microsoft YaHei UI"
-    comment_font_point: 1
+    comment_font_point: 11
 
     horizontal    : false
-    label_format  : " %s"         
+    label_format  : "%s"         
     mark_text     : ""            # 留空即可仅显示左侧蓝色竖条指示器
 
     layout:
@@ -68,7 +73,7 @@ patch:
       hilited_candidate_back_color  : 0xEFEFEF          # 选中项底色  (#EFEFEF)
       hilited_candidate_label_color : 0x333333
       hilited_comment_text_color    : 0x666666
-      hilited_mark_color            : 0x6C5FA8          # 左侧指示条  (#8E8CD8)
+      hilited_mark_color            : 0x6C5FA8          # 左侧指示条  
 
     # Windows 11 深色主题
     win11_jp_dark:

@@ -34,5 +34,3 @@ patch:
   menu:
     # 配合 preview_all 建议设为 5，避免输入框行内文字过长
     page_size: 5
-    # 可选：自定义序号字符（如果不写，默认就是 1, 2, 3, 4, 5）
-    alternative_select_labels: [ "１", "２", "３", "４", "５", "６", "７", "８", "９"]
