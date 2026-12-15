@@ -19,7 +19,7 @@ patch:
     hover_type        : semi_hilite
     # 鼠标移到候选项上面的动作
     
-  enhanced_position : true
+    enhanced_position : true
 
     color_scheme: win11_jp_light
     # colorScheme list
@@ -87,7 +87,7 @@ patch:
       hilited_candidate_back_color  : 0xF9F9F9          # 选中项底色  (#EFEFEF)
       hilited_candidate_label_color : 0x333333
       hilited_comment_text_color    : 0x000000
-      hilited_mark_color            : 0x006C5FA8          # 左侧指示条  
+      hilited_mark_color            : 0x00000000        # 左侧指示条 (透明)
 
     # Windows 11 深色主题
     # 未同步更新，请勿使用
