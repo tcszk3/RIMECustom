@@ -2,35 +2,22 @@ customization:
   distribution_code_name: Weasel
   distribution_version: 0.17.4
   generator: "Rime::SwitcherSettings"
-  modified_time: "Fri Nov 27 00:16:35 2026"
+  modified_time: "Tue Dec 15 17:28:50 2026"
   rime_version: 1.13.1
 patch:
-  # 只用 CapsLock 切换中英文：CapsLock 不再作为大写锁定使用（大写请用 Shift）
-  # Shift / Ctrl 单独按下均不切换中英文
   ascii_composer:
     good_old_caps_lock: true
-    switch_key:
-      Caps_Lock : clear
-      Shift_L   : noop
-      Shift_R   : noop
-      Control_L : noop
-      Control_R : noop
+    switch_key: {Caps_Lock: clear, Control_L: noop, Control_R: noop, Shift_L: noop, Shift_R: noop}
+  "key_binder/bindings/+":
+    - {accept: comma, send: Page_Up, when: paging}
+    - {accept: period, send: Page_Down, when: has_menu}
+    - {accept: "Control+space", send: .next, when: always}
+  "key_binder/select_first_character": minus
+  "key_binder/select_last_character": equal
+  menu:
+    page_size: 9
   schema_list:
     - {schema: luna_pinyin_simp}
-  # 候选翻页：, 上一页 / . 下一页（无上一页或无候选时仍按标点输出）
-  key_binder/bindings/+:
-    - { when: paging,   accept: comma,  send: Page_Up }
-    - { when: has_menu, accept: period, send: Page_Down }
-    - { when: always,   accept: Control+space, send: .next}
-
-  # 以词定字（lua/select_character.lua）：- 取当前候选的首字，= 取尾字
-  key_binder/select_first_character: "minus"
-  key_binder/select_last_character : "equal"
-
-  # 输入方案选单：Ctrl+Space 呼出
-  switcher/hotkeys:
-    - Control+grave
-
-  menu:
-    # 日语 IME 默认状态为 5 个候选词
-    page_size: 5
+    - {schema: pinyin_jap}
+  "switcher/hotkeys":
+    - "Control+grave"
