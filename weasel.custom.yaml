@@ -1,45 +1,46 @@
 customization:
   distribution_code_name: Weasel
-  distribution_version: 0.17.4
+  distribution_version: 0.18.0.0
   generator: "Weasel::UIStyleSettings"
-  modified_time: "Fri Nov 27 00:33:18 2026"
-  rime_version: 1.13.1
+  modified_time: "Fri Dec 25 00:18:29 2026"
+  rime_version: 1.18.0
 patch:
   style:
-    #补充设计
+    # 补充设计
     inline_preedit    : false
     preedit_type      : composition
 
     # composition, preview_all, preview
     # ~~~~~~~~~~~  ~~~~~~~~~~~  ~~~~~~~
     # 原始输入     全显示       预览显示
-  
+
     # 如果使用 no_gui 的方式的话需要改为 preview_all
-    
+
     hover_type        : semi_hilite
     # 鼠标移到候选项上面的动作
-    
+
     enhanced_position : true
 
-    color_scheme: win11_jp_light
+    color_scheme      : win11_jp_dark
+    # color_scheme_dark : win11_jp_dark  # 如需跟随系统深浅自动切换，将 color_scheme 设为 win11_jp_light 并取消此行注释（使用 no_gui 时需保持注释）
     # colorScheme list
-    # 1. win11_jp_dark   ※ 目前版本 dark 的配色未补齐，介意请勿使用
+    # 1. win11_jp_dark
     # 2. win11_jp_light
     # 3. no_gui
-   
+
     # 其中 no_gui 的样式为嵌入输入缓冲区的输入法提示
     # e.g. nin hao  [ * １您好   ２宁浩   ３您   ４宁   ５凝  ]
-    
+
     # 字体设置
-    # 在非 no_gui 主题下，font_point, label_font_point, comment_font_point 设置为 11 
+    # 在非 no_gui 主题下，font_point, label_font_point, comment_font_point 设置为 11
     #（使用 100% 缩放 / 96 DPI）
     # 备选字体为 Yu Gothic，效果还可以
-    
+
     # 2026年12月11日补
     # 1. 在切换到 Yu Gothic UI 的时候，96 DPI 下是对等的显示效果
     #    使用 Microsoft YaHei UI 11.3.0 Version 会导致字高为 14 px
     #    不建议使用旧版 Microsoft YaHei / YaHei UI
-    # 2. Segoe Fluent Icons 用于显示搜索图标 
+    # 2. Segoe Fluent Icons 用于显示搜索图标
 
     font_face         : "Yu Gothic UI , Microsoft YaHei UI"
     font_point        : 11
@@ -49,7 +50,7 @@ patch:
     comment_font_point: 9
 
     horizontal    : false
-    label_format  : " %s"         
+    label_format  : " %s"
     mark_text     : ""            # 留空即可仅显示左侧蓝色竖条指示器
                                   # 不建议开启
 
@@ -90,24 +91,24 @@ patch:
       hilited_mark_color            : 0x00000000        # 左侧指示条 (透明)
 
     # Windows 11 深色主题
-    # 未同步更新，请勿使用
     win11_jp_dark:
       name                          : "Win11 日文深色"
       back_color                    : 0x2C2C2C          # 窗口背景    (#2C2C2C)
-      border_color                  : 0x424242          # 边框        (#424242)
+      border_color                  : 0x14FFFFFF        # 边框        (低透明白，避免暗底居中描边显粗)
       shadow_color                  : 0x40000000        # 深色投影
       text_color                    : 0xFFFFFF          # 主文字      (#FFFFFF)
       candidate_text_color          : 0xFFFFFF          # 候选词文字
-      label_color                   : 0xA0A0A0          # 候选序号    (#A0A0A0)
-      comment_text_color            : 0xA0A0A0          # 注释文字
+      label_color                   : 0xFFFFFF          # 候选序号    (#FFFFFF)
+      comment_text_color            : 0xFFFFFF          # 注释文字
       hilited_text_color            : 0xFFFFFF
       hilited_back_color            : 0x2C2C2C
       hilited_candidate_text_color  : 0xFFFFFF
-      hilited_candidate_back_color  : 0x3A3A3A          # 选中项高亮 (#3A3A3A)
+      # hilited_candidate_back_color  : 0x3A3A3A          # 选中项高亮 (#3A3A3A)
+      hilited_candidate_back_color  : 0x2C2C2C          # 选中项底色 (与背景同色，对齐浅色)
       hilited_candidate_label_color : 0xD0D0D0
-      hilited_comment_text_color    : 0xA0A0A0
+      hilited_comment_text_color    : 0xFFFFFF
       # hilited_mark_color            : 0x6C5FA8          # 左侧指示条
-      hilited_mark_color            : 0x00000000          # 左侧指示条
+      hilited_mark_color            : 0x00000000        # 左侧指示条 (透明)
 
     no_gui:
       name: "NOGUI"
